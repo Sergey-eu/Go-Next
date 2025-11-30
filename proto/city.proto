@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package city;
+
+option go_package = "github.com/example/city-demo/proto/city";
+
+message City {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+}
+
+message ListCitiesRequest {}
+
+message ListCitiesResponse {
+  repeated City cities = 1;
+}
+
+message GetCityRequest {
+  string id = 1;
+}
+
+message GetCityResponse {
+  City city = 1;
+}
+
+service CityService {
+  rpc ListCities (ListCitiesRequest) returns (ListCitiesResponse);
+  rpc GetCity (GetCityRequest) returns (GetCityResponse);
+}

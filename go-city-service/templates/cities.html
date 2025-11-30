@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cities - Go</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 50px auto; }
+        .city { margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>List of cities</h1>
+    <h2>Go Template</h2>
+    {{range .cities}}
+    <div class="city">
+        <a href="/cities/{{.Id}}">{{.Name}}</a>
+    </div>
+    {{end}}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "city-demo-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "proto": "mkdir -p lib/generated && protoc --plugin=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_out=./lib/generated --ts_proto_opt=outputServices=nice-grpc,outputServices=generic-definitions,useExactTypes=false -I ../proto ../proto/city.proto"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "latest",
+    "@grpc/proto-loader": "latest",
+    "nice-grpc": "^2.1.9",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "ts-proto": "^2.4.0",
+    "typescript": "latest"
+  }
+}

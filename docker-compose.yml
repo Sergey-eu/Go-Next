@@ -1,0 +1,40 @@
+services:
+  go-city-service:
+    build:
+      context: .
+      dockerfile: go-city-service/Dockerfile
+    expose:
+      - "50051"
+      - "8080"
+    networks:
+      - city-network
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    expose:
+      - "3000"
+    depends_on:
+      - go-city-service
+    networks:
+      - city-network
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - go-city-service
+      - web
+    networks:
+      - city-network
+    restart: unless-stopped
+
+networks:
+  city-network:
+    driver: bridge
