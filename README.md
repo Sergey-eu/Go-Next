@@ -1,6 +1,4 @@
-# City Demo - gRPC Routing
-
-Minimal POC: Next.js + Go + gRPC + Nginx
+# SSR website with Go + Next.js + gRPC + Nginx
 
 This POC demonstrates both approaches working together, showing the migration path from pure Go templates to a type-safe, modern full-stack application.
 
